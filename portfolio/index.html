@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moses Nduka Joshua — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f8f6f1;
+    --cream: #f0ece3;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --gray: #6b6b6b;
+    --dark-gray: #1a1a1a;
+    --border: #e0d9ce;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(248,246,241,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--black);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--black); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(56px, 8vw, 110px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    margin-bottom: 32px;
+  }
+
+  .hero-name span {
+    color: var(--gold);
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--gray);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--black);
+    color: var(--white);
+    padding: 14px 32px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.25s;
+    border: 1px solid var(--black);
+  }
+
+  .btn-primary:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--black);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--black);
+    padding: 14px 32px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--black);
+    transition: all 0.25s;
+  }
+
+  .btn-secondary:hover {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 60px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    display: block;
+    width: 60px; height: 1px;
+    background: var(--gray);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* ── METRICS ── */
+  .metrics {
+    background: var(--black);
+    padding: 80px 60px;
+  }
+
+  .metrics-label {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .metrics-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(201,168,76,0.3);
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .metric-card {
+    background: var(--black);
+    padding: 40px 32px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: border-color 0.3s;
+  }
+
+  .metric-card:hover {
+    border-color: rgba(201,168,76,0.4);
+  }
+
+  .metric-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .metric-label {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+  }
+
+  .analytics-proof {
+    margin-top: 48px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .analytics-img {
+    width: 160px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .analytics-img img {
+    width: 100%;
+    display: block;
+  }
+
+  .analytics-text {
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .analytics-text strong {
+    color: var(--gold);
+    display: block;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  /* ── SECTION COMMON ── */
+  .section {
+    padding: 100px 60px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 60px;
+  }
+
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    color: var(--black);
+    letter-spacing: -0.02em;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    margin-left: 20px;
+  }
+
+  /* ── CREDENTIALS ── */
+  .credentials { background: var(--cream); }
+
+  .cred-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+  }
+
+  .cred-card {
+    background: var(--white);
+    padding: 40px 36px;
+    border-top: 3px solid transparent;
+    transition: border-color 0.3s;
+  }
+
+  .cred-card:hover { border-color: var(--gold); }
+
+  .cred-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .cred-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 8px;
+  }
+
+  .cred-org {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .cred-desc {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  /* ── PROOF ── */
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .proof-card {
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .proof-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  }
+
+  .proof-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    display: block;
+    background: var(--cream);
+  }
+
+  .proof-info {
+    padding: 20px 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .proof-tag {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .proof-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--black);
+  }
+
+  /* ── DESIGNS ── */
+  .designs { background: var(--black); }
+
+  .designs .section-title { color: var(--white); }
+  .designs .section-num { color: var(--gold); }
+  .designs .section-line { background: rgba(255,255,255,0.1); }
+
+  .design-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .design-item {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    cursor: pointer;
+  }
+
+  .design-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s;
+    filter: brightness(0.85);
+  }
+
+  .design-item:hover img {
+    transform: scale(1.06);
+    filter: brightness(1);
+  }
+
+  .design-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .design-item:hover .design-overlay { opacity: 1; }
+
+  .design-caption {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--white);
+  }
+
+  /* ── RECOGNITION ── */
+  .recognition-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+  }
+
+  .recognition-card {
+    border: 1px solid var(--border);
+    padding: 32px;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+
+  .recognition-card:hover { border-color: var(--gold); }
+
+  .recognition-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    color: var(--gold);
+    opacity: 0.15;
+    position: absolute;
+    top: 10px; left: 20px;
+    line-height: 1;
+  }
+
+  .rec-img {
+    width: 100%;
+    border-radius: 4px;
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .rec-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── WINS ── */
+  .wins { background: var(--cream); }
+
+  .wins-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .win-card {
+    background: var(--white);
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: transform 0.3s;
+  }
+
+  .win-card:hover { transform: translateY(-4px); }
+
+  .win-card img {
+    width: 100%;
+    display: block;
+  }
+
+  .win-info {
+    padding: 20px 24px;
+  }
+
+  .win-tag {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .win-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 6px;
+  }
+
+  .win-desc {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--black);
+    padding: 100px 60px;
+    text-align: center;
+  }
+
+  .contact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  .contact-title span { color: var(--gold); }
+
+  .contact-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 48px;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+  }
+
+  .contact-link {
+    padding: 12px 28px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.7);
+    transition: all 0.25s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .contact-link.primary {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--black);
+  }
+
+  .contact-link.primary:hover {
+    background: transparent;
+    color: var(--gold);
+  }
+
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .metrics { padding: 60px 24px; }
+    .section { padding: 70px 24px; }
+    .design-grid { grid-template-columns: 1fr 1fr; }
+    .contact { padding: 70px 24px; }
+    footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">MNJ</a>
+  <ul class="nav-links">
+    <li><a href="#metrics">Impact</a></li>
+    <li><a href="#credentials">Credentials</a></li>
+    <li><a href="#designs">Designs</a></li>
+    <li><a href="#recognition">Recognition</a></li>
+    <li><a href="#wins">Wins</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Web3 Community Operator · AI Content Evaluator</div>
+  <h1 class="hero-name">Moses<br>Nduka<br><span>Joshua</span></h1>
+  <p class="hero-desc">
+    Community manager, content creator, and paid Web3 ambassador with 1.9M+ impressions, 
+    20+ events organized, and recognized by project founders across 5+ blockchain ecosystems.
+  </p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">Hire Me</a>
+    <a href="#designs" class="btn-secondary">View Work</a>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- METRICS -->
+<section class="metrics" id="metrics">
+  <div class="metrics-label">Verified Impact — X Analytics</div>
+  <div class="metrics-grid">
+    <div class="metric-card fade-in">
+      <div class="metric-value">1.9M+</div>
+      <div class="metric-label">Impressions</div>
+    </div>
+    <div class="metric-card fade-in">
+      <div class="metric-value">92.1K</div>
+      <div class="metric-label">Engagements</div>
+    </div>
+    <div class="metric-card fade-in">
+      <div class="metric-value">4.6%</div>
+      <div class="metric-label">Engagement Rate</div>
+    </div>
+    <div class="metric-card fade-in">
+      <div class="metric-value">25.9K</div>
+      <div class="metric-label">Likes</div>
+    </div>
+    <div class="metric-card fade-in">
+      <div class="metric-value">2.3K</div>
+      <div class="metric-label">Reposts</div>
+    </div>
+    <div class="metric-card fade-in">
+      <div class="metric-value">6.3K</div>
+      <div class="metric-label">Profile Visits</div>
+    </div>
+    <div class="metric-card fade-in">
+      <div class="metric-value">150+</div>
+      <div class="metric-label">Posts Published</div>
+    </div>
+    <div class="metric-card fade-in">
+      <div class="metric-value">20+</div>
+      <div class="metric-label">Events Hosted</div>
+    </div>
+  </div>
+  <div class="analytics-proof" style="margin-top:48px;">
+    <div class="analytics-img">
+      <img src="analytics.jpeg" alt="X Analytics Screenshot">
+    </div>
+    <div class="analytics-text">
+      <strong>Screenshot verified from X Analytics</strong>
+      All metrics are pulled directly from the X (Twitter) analytics dashboard. 
+      No estimates. No projections. Real numbers from real content.
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section class="section credentials" id="credentials">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Credentials & Roles</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="cred-grid">
+    <div class="cred-card fade-in">
+      <div class="cred-icon">⚡</div>
+      <div class="cred-title">Paid Ambassador</div>
+      <div class="cred-org">Fast (formerly Pi Squared)</div>
+      <div class="cred-desc">Official paid role — $120/month in stablecoins. Responsible for ecosystem content, community engagement, and direct team communication. Feb 2026 – Present.</div>
+    </div>
+    <div class="cred-card fade-in">
+      <div class="cred-icon">✦</div>
+      <div class="cred-title">OG Contributor</div>
+      <div class="cred-org">TAC — 1 of 100 Globally</div>
+      <div class="cred-desc">Awarded to only 100 top contributors worldwide based on Discord activity, content quality, and community impact. Earned before TGE.</div>
+    </div>
+    <div class="cred-card fade-in">
+      <div class="cred-icon">🌊</div>
+      <div class="cred-title">Senshi Role</div>
+      <div class="cred-org">Irys</div>
+      <div class="cred-desc">Official community role earned after months of consistent, high-quality contributions. Awarded directly by the Irys team.</div>
+    </div>
+    <div class="cred-card fade-in">
+      <div class="cred-icon">🛡</div>
+      <div class="cred-title">Community Moderator</div>
+      <div class="cred-org">Sherpa — Monad Ecosystem</div>
+      <div class="cred-desc">Moderated a 20K+ member Discord server. Hosted live events, managed conversations, and kept community active.</div>
+    </div>
+    <div class="cred-card fade-in">
+      <div class="cred-icon">🤖</div>
+      <div class="cred-title">Data Labeler</div>
+      <div class="cred-org">Sapien — AI Training</div>
+      <div class="cred-desc">Labeled and annotated datasets for AI model training pipelines. Applied structured evaluation guidelines with consistent accuracy.</div>
+    </div>
+    <div class="cred-card fade-in">
+      <div class="cred-icon">🎙</div>
+      <div class="cred-title">Event Host</div>
+      <div class="cred-org">PrismaX, TAC, Irys</div>
+      <div class="cred-desc">Organized and hosted 20+ community events end-to-end — Trivia, Karaoke, PFP Sessions, Content Clinics. Full logistics handled independently.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED CONTENT / PROOF -->
+<section class="section" id="proof" style="background: var(--white);">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Featured Content</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="proof-grid">
+    <div class="proof-card fade-in">
+      <img src="firewall_post.jpeg" alt="Firewall Post" class="proof-img">
+      <div class="proof-info">
+        <div class="proof-tag">Educational Content</div>
+        <div class="proof-title">Firewall in 4 Words — @UseFirewall</div>
+      </div>
+    </div>
+    <div class="proof-card fade-in">
+      <img src="tac_og.jpeg" alt="TAC OG Role" class="proof-img">
+      <div class="proof-info">
+        <div class="proof-tag">Community Achievement</div>
+        <div class="proof-title">TAC OG Role — 1 of 100 Globally</div>
+      </div>
+    </div>
+    <div class="proof-card fade-in">
+      <img src="irys_moment.jpeg" alt="Irys Senshi" class="proof-img">
+      <div class="proof-info">
+        <div class="proof-tag">Role Earned</div>
+        <div class="proof-title">Irys Senshi Role — Months of Contribution</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGNS -->
+<section class="section designs" id="designs">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Design Work</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="design-grid">
+    <div class="design-item fade-in">
+      <img src="prismax_event.jpeg" alt="PrismaX Community Activities">
+      <div class="design-overlay">
+        <span class="design-caption">PrismaX Community Activities</span>
+      </div>
+    </div>
+    <div class="design-item fade-in">
+      <img src="prismax_robots.jpeg" alt="Teaching Robots to Learn">
+      <div class="design-overlay">
+        <span class="design-caption">Teaching Robots to Learn — PrismaX</span>
+      </div>
+    </div>
+    <div class="design-item fade-in">
+      <img src="deram_graphic.jpeg" alt="DeRAM Missing Layer">
+      <div class="design-overlay">
+        <span class="design-caption">DeRAM — Missing Layer Graphic</span>
+      </div>
+    </div>
+    <div class="design-item fade-in">
+      <img src="prismax_activities.jpeg" alt="PrismaX Activities v2">
+      <div class="design-overlay">
+        <span class="design-caption">PrismaX Activities Breakdown</span>
+      </div>
+    </div>
+    <div class="design-item fade-in">
+      <img src="prismax_roles.jpeg" alt="PrismaX Roles">
+      <div class="design-overlay">
+        <span class="design-caption">Understanding PrismaX Roles</span>
+      </div>
+    </div>
+    <div class="design-item fade-in">
+      <img src="brain_latency.jpeg" alt="Brain vs Network Latency">
+      <div class="design-overlay">
+        <span class="design-caption">Why The Human Brain Beats Network Latency</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECOGNITION -->
+<section class="section" id="recognition" style="background: var(--cream);">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Founder Recognition</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="recognition-grid">
+    <div class="recognition-card fade-in">
+      <img src="founder_comment.jpeg" alt="Grigore Rosu Comment" class="rec-img">
+      <div class="rec-label">Grigore Rosu — Founder, Fast (Pi Squared)</div>
+    </div>
+    <div class="recognition-card fade-in">
+      <img src="firewall_comment.jpeg" alt="Devan Firewall Comment" class="rec-img">
+      <div class="rec-label">Devan — Firewall Team</div>
+    </div>
+    <div class="recognition-card fade-in">
+      <img src="dango_comment.jpeg" alt="Dango Comment" class="rec-img">
+      <div class="rec-label">Dango — Project Team</div>
+    </div>
+  </div>
+</section>
+
+<!-- WINS -->
+<section class="section wins" id="wins">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Verified Wins</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="wins-grid">
+    <div class="win-card fade-in">
+      <img src="tac_tge.jpeg" alt="TAC TGE Claim">
+      <div class="win-info">
+        <div class="win-tag">Token Reward</div>
+        <div class="win-title">180,257 $TAC at TGE</div>
+        <div class="win-desc">Earned through consistent community contribution and content creation. First significant Web3 earnings.</div>
+      </div>
+    </div>
+    <div class="win-card fade-in">
+      <img src="irys_senshi.jpeg" alt="Irys Senshi Role">
+      <div class="win-info">
+        <div class="win-tag">Official Role</div>
+        <div class="win-title">Irys Senshi Role</div>
+        <div class="win-desc">Earned after months of sustained contribution. Awarded directly by the Irys team.</div>
+      </div>
+    </div>
+    <div class="win-card fade-in">
+      <img src="tac_og.jpeg" alt="TAC OG Role">
+      <div class="win-info">
+        <div class="win-tag">Selective Role — 1 of 100</div>
+        <div class="win-title">TAC OG Contributor</div>
+        <div class="win-desc">One of only 100 selected globally. Based on Discord activity, positive impact, community participation, and content on X.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2 class="contact-title">Let's Work<br><span>Together</span></h2>
+  <p class="contact-sub">Open for ambassador roles, community management, AI evaluation, and content creation.</p>
+  <div class="contact-links">
+    <a href="mailto:ndukam459@gmail.com" class="contact-link primary">Email Me</a>
+    <a href="https://x.com/ndukam14" target="_blank" class="contact-link">X / Twitter</a>
+    <a href="https://www.linkedin.com/in/joshua-moses-1540763b7" target="_blank" class="contact-link">LinkedIn</a>
+    <a href="https://t.me/ndukam2026" target="_blank" class="contact-link">Telegram</a>
+    <a href="https://github.com/NDUKAM14" target="_blank" class="contact-link">GitHub</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Moses Nduka Joshua</p>
+  <p>Lagos, Nigeria · Available Remotely</p>
+</footer>
+
+<script>
+  // Fade in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
